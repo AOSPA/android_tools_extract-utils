@@ -912,23 +912,19 @@ def write_filegroups(
         )
 
 
-def write_mk_firmware_ab_partitions(files: Iterable[File], out: TextIO):
-    has_ab = False
+def write_mk_firmware_partitions(
+    vendor_rel_path: str,
+    rel_sub_path: str,
+    files: Iterable[File],
+    out: TextIO,
+):
     for file in files:
         if FileArgs.AB in file.args:
-            has_ab = True
-            break
+            out.write(f'\nAB_OTA_PARTITIONS += {file.root}')
 
-    if not has_ab:
-        return
-
-    out.write('\nAB_OTA_PARTITIONS +=')
-
-    for file in files:
-        line = f' \\\n    {file.root}'
-        out.write(line)
-
-    out.write('\n')
+        file_path = f'{vendor_rel_path}/{rel_sub_path}/{file.dst}'
+        out.write(f'\nBOARD_CUSTOMIMAGES_PARTITION_LIST += {file.root}')
+        out.write(f'\nBOARD_{file.root.upper()}_IMAGE_LIST += {file_path}\n')
 
 
 def write_mk_firmware_file(

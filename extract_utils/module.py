@@ -34,8 +34,8 @@ from extract_utils.makefiles import (
     write_dummy_shared_libs,
     write_filegroups,
     write_mk_firmware,
-    write_mk_firmware_ab_partitions,
     write_mk_firmware_file,
+    write_mk_firmware_partitions,
     write_mk_guard_begin,
     write_mk_guard_end,
     write_mk_header,
@@ -311,7 +311,9 @@ class FirmwareProprietaryFile(ProprietaryFile):
         )
 
     def write_makefiles(self, module: ExtractUtilsModule, ctx: MakefilesCtx):
-        write_mk_firmware_ab_partitions(
+        write_mk_firmware_partitions(
+            module.vendor_rel_path,
+            self.vendor_rel_sub_path,
             self.file_list.all_files,
             ctx.board_config_mk_out,
         )
